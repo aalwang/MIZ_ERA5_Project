@@ -32,7 +32,6 @@ def bin_by_sic(var_bins,var_binned,bin_n,sample_exception, exclude_extremes, low
     
     ## define bin edges
     edges = np.linspace(0, 100, bin_n + 1)
-    print(edges)
 
     bin_means = []
     ci_l = []
