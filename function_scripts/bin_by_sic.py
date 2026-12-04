@@ -43,6 +43,9 @@ def bin_by_sic(var_bins,var_binned,bin_n,sample_exception, exclude_extremes, low
         b = (var_bins >= edges[i]) & (var_bins < edges[i+1])
 
         n = np.sum(b)
+        
+        # Print number of observations
+        print(f"{edges[i]:.1f}–{edges[i+1]:.1f}% SIC: n = {n}")
 
         if n < 5 and not sample_exception:
             bin_means.append(np.nan)

@@ -100,8 +100,11 @@ def npole_map(ax, lat,lon,var,var_cont,region,levels,levels_cont,cont_labels,col
 
             if var_cont is not None:
                 c = ax.contour(lon,lat,var_cont,levels_cont,transform=ccrs.PlateCarree(),
-                colors='k',linewidths=2)
-                ax.clabel(c, manual=cont_labels,fmt='%d',fontsize=15)
+                colors=color_cont,linewidths=2)
+                if cont_labels is not None:
+                    ax.clabel(c, manual=cont_labels,fmt='%d',fontsize=15)
+                else:
+                    ax.clabel(c,fmt='%d',fontsize=15)
         ## Add Colorbar
         cb = plt.colorbar(cf, orientation='horizontal',spacing='uniform',fraction=0.046, pad=0.04)
         cb.set_ticks(levels)
